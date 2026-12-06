@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tarot Oracle">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Tarot & Gypsy Oracle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+:root{--bg:#100d1d;--panel:#1b162b;--panel2:#241c37;--gold:#d8b76a;--gold2:#f0d99c;--muted:#b8adc8;--text:#fff9ef;--red:#ef777d;--green:#7ed5a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302044 0,#100d1d 55%);color:var(--text);font-family:Kanit,system-ui,sans-serif;min-height:100vh;padding-bottom:90px}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;text-align:center;border-bottom:1px solid #6b573b66;background:#100d1dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font:600 27px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold2)}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:18px 15px}.view{display:none}.view.active{display:block}
+h2{font-size:20px;font-weight:500;margin:8px 0 14px}h3{font-size:16px;font-weight:500;margin:0 0 8px;color:var(--gold2)}
+.panel{background:linear-gradient(145deg,#241c37,#171323);border:1px solid #b9985c55;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0004}
+.hero{text-align:center;padding:24px 18px;background:linear-gradient(145deg,#392447,#191429 65%);border:1px solid #d8b76a66;border-radius:22px}
+.hero .moon{font-size:38px}.hero h1{font:600 27px 'Cormorant Garamond',serif;color:var(--gold2);margin:5px}.hero p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{border:1px solid #b9985c66;background:#20192e;border-radius:18px;padding:18px 12px;text-align:center;color:var(--text);cursor:pointer}.choice b{display:block;color:var(--gold2);font-size:17px}.choice span{font-size:30px;display:block;margin-bottom:7px}.choice small{color:var(--muted)}
+button,select,input{font:inherit}button{cursor:pointer}.btn{border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,#d9b96e,#a77b39);color:#21172a;padding:11px 18px;font-weight:600}.btn.secondary{background:#2b223c;color:var(--gold2);border-color:#8d744c}.btn.ghost{background:transparent;color:var(--gold2);border-color:#6f5a3e}.btn:disabled{opacity:.45}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}select,input{width:100%;background:#110e1d;border:1px solid #68553e;color:var(--text);padding:11px;border-radius:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.spread{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
+.card{width:clamp(94px,27vw,142px);height:205px;border-radius:12px;border:2px solid var(--gold);background:linear-gradient(150deg,#3c2b49,#151222);padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 10px 25px #0008;animation:rise .45s ease both}
+.card .num{font-size:11px;color:var(--gold)}.card .symbol{font-size:42px;filter:drop-shadow(0 2px 6px #000)}.card .name{font-size:13px;color:var(--gold2);font-weight:500}.card .meaning{font-size:10px;color:#d5c9dc}
+.card.back{background:repeating-linear-gradient(45deg,#241832,#241832 7px,#342341 7px,#342341 14px);justify-content:center}.card.back .symbol{font-size:44px;color:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(16px) rotateY(35deg)}to{opacity:1;transform:none}}
+.result h3{margin-top:15px}.result p{line-height:1.8;color:#e6ddeb;font-size:14px}.tag{display:inline-block;border:1px solid #94764c;border-radius:30px;padding:3px 9px;color:var(--gold2);font-size:11px;margin:2px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#100d1df2;border-top:1px solid #80674466;display:flex;justify-content:space-around;z-index:10;backdrop-filter:blur(12px)}
+nav button{background:none;border:0;color:#a99bb8;font-size:11px;padding:5px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button span{font-size:20px}nav button.active{color:var(--gold2)}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#120f20;border-radius:14px;padding:13px;border:1px solid #6d583b66}.stat strong{display:block;font-size:23px;color:var(--gold2)}
+.history-item{padding:12px 0;border-bottom:1px solid #ffffff18}.history-item:last-child{border:0}.history-item small{color:var(--muted)}.muted{color:var(--muted)}.gold{color:var(--gold2)}.empty{text-align:center;color:var(--muted);padding:25px 8px}
+footer{text-align:center;color:#867b91;font-size:11px;padding:15px}
+@media(min-width:600px){.card{width:145px;height:220px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ TAROT & GYPSY ORACLE ✦</div><p>ศาสตร์แห่งสัญลักษณ์ • อ่านไพ่เพื่อสำรวจแนวโน้มและทำความเข้าใจตนเอง</p></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="moon">☾ ✧ ☽</div><h1>Discover Your Destiny</h1><p>ตั้งจิตให้สงบ เลือกสำรับไพ่ และเปิดรับคำแนะนำจากสัญลักษณ์</p><button class="btn" onclick="go('reading')">เริ่มเปิดไพ่</button></div>
+ <h2>เลือกศาสตร์แห่งการพยากรณ์</h2>
+ <div class="grid">
+  <button class="choice" onclick="startReading('tarot')"><span>🃏</span><b>ไพ่ทาโรต์</b><small>78 ใบ · Rider–Waite inspired</small></button>
+  <button class="choice" onclick="startReading('lenormand')"><span>🌙</span><b>ไพ่ยิปซี Lenormand</b><small>36 ใบ · อ่านสัญลักษณ์และความสัมพันธ์</small></button>
+ </div>
+ <div class="panel"><h3>✧ แนวทางการอ่าน</h3><p class="muted" style="line-height:1.8;font-size:13px">คำทำนายเป็นการตีความเชิงสัญลักษณ์เพื่อการสะท้อนคิด ไม่ใช่ข้อเท็จจริงที่รับประกันอนาคต โดยเฉพาะเรื่องสุขภาพ กฎหมาย และการลงทุนควรใช้ข้อมูลจากผู้เชี่ยวชาญประกอบ</p></div>
+</section>
+<section id="reading" class="view">
+ <h2>เปิดไพ่พยากรณ์</h2>
+ <div class="panel">
+  <label>สำรับไพ่</label><select id="deck"><option value="tarot">ไพ่ทาโรต์ 78 ใบ</option><option value="lenormand">ไพ่ยิปซี Lenormand 36 ใบ</option></select>
+  <label>หัวข้อที่ต้องการคำแนะนำ</label><select id="topic"><option value="ภาพรวมชีวิต">ภาพรวมชีวิต</option><option value="ความรัก">ความรัก</option><option value="การงาน">การงาน</option><option value="การเงิน">การเงิน</option><option value="ครอบครัว">ครอบครัว</option><option value="การเติบโตภายใน">การเติบโตภายใน</option></select>
+  <label>รูปแบบการเปิดไพ่</label><select id="spreadType"><option value="1">1 ใบ · พลังงานปัจจุบัน</option><option value="3" selected>3 ใบ · อดีต / ปัจจุบัน / แนวโน้ม</option><option value="5">5 ใบ · วิเคราะห์สถานการณ์</option><option value="10">10 ใบ · Celtic Cross (ทาโรต์)</option></select>
+  <label>คำถาม (ไม่บังคับ)</label><input id="question" maxlength="180" placeholder="พิมพ์คำถามที่ต้องการสำรวจ...">
+  <div class="actions"><button class="btn" onclick="drawCards()">สับไพ่และเปิดไพ่</button><button class="btn secondary" onclick="go('home')">กลับหน้าหลัก</button></div>
+ </div>
+ <div id="readingResult"></div>
+</section>
+<section id="stats" class="view">
+ <h2>สถิติการเปิดไพ่</h2><div class="statgrid" id="statsGrid"></div>
+ <div class="panel"><h3>ไพ่ที่ปรากฏบ่อย</h3><div id="topCards" class="muted">ยังไม่มีข้อมูล</div></div>
+ <div class="panel"><h3>สัดส่วนตามสำรับ</h3><div id="deckStats" class="muted"></div></div>
+ <p class="muted" style="font-size:11px">สถิติคำนวณจากประวัติที่บันทึกในอุปกรณ์นี้เท่านั้น ไม่ใช่สถิติความแม่นยำในการทำนาย</p>
+</section>
+<section id="history" class="view">
+ <h2>ประวัติการทำนาย</h2><div class="actions"><button class="btn secondary" onclick="exportHistory()">ส่งออกประวัติ JSON</button><button class="btn ghost" onclick="clearHistory()">ลบประวัติทั้งหมด</button></div>
+ <div class="panel" id="historyList"></div>
+</section>
+<section id="guide" class="view">
+ <h2>คู่มือการอ่านไพ่</h2>
+ <div class="panel"><h3>ไพ่ทาโรต์ · 78 ใบ</h3><p>ประกอบด้วย Major Arcana 22 ใบ ซึ่งสื่อถึงบทเรียนและจุดเปลี่ยนสำคัญ และ Minor Arcana 56 ใบ แบ่งเป็น 4 ชุด ได้แก่ ไม้เท้า ถ้วย ดาบ และเหรียญ ใช้สำรวจรายละเอียดของชีวิตประจำวัน</p></div>
+ <div class="panel"><h3>Lenormand · 36 ใบ</h3><p>เป็นระบบไพ่สัญลักษณ์ที่อ่านความหมายจากการจับคู่และเรียงลำดับไพ่ เช่น ผู้ขี่ม้าสื่อถึงข่าวสาร จดหมายสื่อถึงเอกสาร และสมอสื่อถึงความมั่นคง การอ่านหลายใบจะเน้นความสัมพันธ์ระหว่างสัญลักษณ์</p></div>
+ <div class="panel"><h3>ความหมายไพ่กลับหัว</h3><p>สำหรับไพ่ทาโรต์ ระบบจะสุ่มสถานะตั้งตรงหรือกลับหัว การกลับหัวอาจสะท้อนพลังงานที่ติดขัด ความล่าช้า หรือการหันกลับมาทบทวน ทั้งนี้ต้องอ่านร่วมกับตำแหน่งและหัวข้อคำถาม</p></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-view="home" onclick="go('home')"><span>⌂</span>หน้าแรก</button>
+ <button data-view="reading" onclick="go('reading')"><span>✧</span>เปิดไพ่</button>
+ <button data-view="stats" onclick="go('stats')"><span>◉</span>สถิติ</button>
+ <button data-view="history" onclick="go('history')"><span>▤</span>ประวัติ</button>
+ <button data-view="guide" onclick="go('guide')"><span>☼</span>คู่มือ</button>
+</nav>
+<footer>Tarot & Gypsy Oracle · บันทึกข้อมูลในอุปกรณ์ของคุณ</footer>
+<script>
+const tarotMajor=[
+['The Fool','คนโง่ผู้กล้า','🧳','การเริ่มต้นใหม่ ความเปิดใจ และโอกาสที่ยังไม่รู้ผล'],
+['The Magician','นักมายากล','🪄','ความสามารถ การลงมือทำ และการใช้ทรัพยากรที่มี'],
+['The High Priestess','มหาปุโรหิตหญิง','🌙','สัญชาตญาณ ความลับ และการรอจังหวะที่เหมาะสม'],
+['The Empress','จักรพรรดินี','🌿','ความอุดมสมบูรณ์ การดูแล และความสร้างสรรค์'],
+['The Emperor','จักรพรรดิ','👑','โครงสร้าง ความรับผิดชอบ และการวางขอบเขต'],
+['The Hierophant','พระสังฆราช','📜','ธรรมเนียม การเรียนรู้ และคำแนะนำจากผู้มีประสบการณ์'],
+['The Lovers','คู่รัก','💞','ความสัมพันธ์ การเลือกด้วยคุณค่า และความกลมกลืน'],
+['The Chariot','รถศึก','🏇','ความมุ่งมั่น วินัย และการควบคุมทิศทาง'],
+['Strength','พลังใจ','🦁','ความกล้าหาญ ความอ่อนโยน และการควบคุมอารมณ์'],
+['The Hermit','ฤๅษี','🏮','การใคร่ครวญ ค้นหาคำตอบ และเวลาอยู่กับตนเอง'],
+['Wheel of Fortune','วงล้อโชคชะตา','☸️','วัฏจักร การเปลี่ยนแปลง และจังหวะใหม่'],
+['Justice','ความยุติธรรม','⚖️','เหตุและผล ความจริง และการตัดสินใจอย่างเป็นธรรม'],
+['The Hanged Man','คนถูกแขวน','🪢','การหยุดพัก มุมมองใหม่ และการยอมปล่อยบางอย่าง'],
+['Death','ความตาย','🦋','การสิ้นสุดเพื่อเริ่มต้นใหม่และการเปลี่ยนผ่าน'],
+['Temperance','การประสาน','🏺','ความพอดี การเยียวยา และการผสมผสาน'],
+['The Devil','ปีศาจ','⛓️','พันธนาการ ความยึดติด และสิ่งที่ควรตระหนัก'],
+['The Tower','หอคอย','⚡','การเปลี่ยนแปลงฉับพลันและการรื้อสิ่งที่ไม่มั่นคง'],
+['The Star','ดวงดาว','⭐','ความหวัง แรงบันดาลใจ และการฟื้นฟู'],
+['The Moon','พระจันทร์','🌕','ความไม่แน่นอน จินตนาการ และสิ่งที่ยังไม่กระจ่าง'],
+['The Sun','พระอาทิตย์','☀️','ความชัดเจน ความสำเร็จ และพลังบวก'],
+['Judgement','การพิพากษา','📯','การตื่นรู้ การทบทวน และโอกาสแก้ไข'],
+['The World','โลก','🌍','ความสมบูรณ์ การบรรลุเป้าหมาย และการปิดบทหนึ่ง']
+];
+const suits=[['Wands','ไม้เท้า','🔥','แรงขับ ความคิดริเริ่ม และการลงมือ'],['Cups','ถ้วย','🏆','อารมณ์ ความรัก และความสัมพันธ์'],['Swords','ดาบ','⚔️','ความคิด การสื่อสาร และการตัดสินใจ'],['Pentacles','เหรียญ','🪙','ทรัพย์สิน งาน และความมั่นคง']];
+const ranks=[['Ace','หนึ่ง'],['Two','สอง'],['Three','สาม'],['Four','สี่'],['Five','ห้า'],['Six','หก'],['Seven','เจ็ด'],['Eight','แปด'],['Nine','เก้า'],['Ten','สิบ'],['Page','เด็กถือ'],['Knight','อัศวิน'],['Queen','ราชินี'],['King','ราชา']];
+const tarot=tarotMajor.map((x,i)=>({id:'M'+i,name:x[0],th:x[1],sym:x[2],meaning:x[3]}));
+suits.forEach((s,si)=>ranks.forEach((r,ri)=>tarot.push({id:'S'+si+'-'+ri,name:r[0]+' of '+s[0],th:r[1]+s[1],sym:s[2],meaning:s[3]+' ผ่านบทเรียนของไพ่'+r[1]})));
+const lenormandData=[
+['Rider','ผู้ขี่ม้า','🐎','ข่าวสาร การเคลื่อนไหว และการมาถึงของโอกาส'],['Clover','ใบโคลเวอร์','🍀','โชคเล็ก ๆ โอกาสระยะสั้น และความเบาสบาย'],['Ship','เรือ','⛵','การเดินทาง การขยายตัว และสิ่งที่อยู่ไกล'],['House','บ้าน','🏠','ครอบครัว รากฐาน และความปลอดภัย'],['Tree','ต้นไม้','🌳','การเติบโต สุขภาวะ และสิ่งที่ต้องใช้เวลา'],['Clouds','เมฆ','☁️','ความสับสน ความไม่ชัดเจน และข้อมูลที่ยังไม่ครบ'],['Snake','งู','🐍','ความซับซ้อน กลยุทธ์ และเส้นทางอ้อม'],['Coffin','โลงศพ','⚰️','การปิดฉาก การพัก และการเปลี่ยนผ่าน'],['Bouquet','ช่อดอกไม้','💐','ของขวัญ คำชื่นชม และความสุข'],['Scythe','เคียว','🌾','การตัดสินใจรวดเร็ว การตัดสิ่งเก่า และความระมัดระวัง'],['Whip','แส้','🪢','ความขัดแย้ง การถกเถียง และเรื่องที่วนซ้ำ'],['Birds','นก','🐦','การพูดคุย ข่าวลือ และความกังวล'],['Child','เด็ก','🧸','การเริ่มต้น ความสดใหม่ และการเรียนรู้'],['Fox','สุนัขจิ้งจอก','🦊','ความรอบคอบ งาน และการตรวจสอบเจตนา'],['Bear','หมี','🐻','อำนาจ การเงิน การปกป้อง และผู้สนับสนุน'],['Stars','ดวงดาว','✨','ความหวัง เป้าหมาย และแรงบันดาลใจ'],['Stork','นกกระสา','🕊️','การเปลี่ยนแปลง การย้ายที่ และพัฒนาการ'],['Dog','สุนัข','🐕','มิตรภาพ ความซื่อสัตย์ และผู้ช่วยเหลือ'],['Tower','หอคอย','🏰','องค์กร ระยะห่าง และความเป็นอิสระ'],['Garden','สวน','🌷','สังคม เครือข่าย และพื้นที่สาธารณะ'],['Mountain','ภูเขา','⛰️','อุปสรรค ความล่าช้า และความอดทน'],['Crossroads','ทางแยก','🛤️','ทางเลือก การตัดสินใจ และหลายความเป็นไปได้'],['Mice','หนู','🐁','ความสูญเสียเล็กน้อย ความเครียด และสิ่งที่บั่นทอน'],['Heart','หัวใจ','❤️','ความรัก ความปรารถนา และความผูกพัน'],['Ring','แหวน','💍','พันธสัญญา ข้อตกลง และความสัมพันธ์ต่อเนื่อง'],['Book','หนังสือ','📖','ความรู้ ความลับ และการศึกษา'],['Letter','จดหมาย','✉️','เอกสาร ข้อความ และการติดต่อ'],['Man','บุรุษ','🧔','บุคคลสำคัญหรือพลังด้านการลงมือ'],['Woman','สตรี','👩','บุคคลสำคัญหรือพลังด้านการรับรู้'],['Lily','ดอกลิลลี่','⚜️','วุฒิภาวะ ความสงบ และประสบการณ์'],['Sun','ดวงอาทิตย์','☀️','ความสำเร็จ ความชัดเจน และพลังชีวิต'],['Moon','พระจันทร์','🌙','ชื่อเสียง ความรู้สึก และการยอมรับ'],['Key','กุญแจ','🗝️','คำตอบ ความสำเร็จ และสิ่งสำคัญที่ค้นพบ'],['Fish','ปลา','🐟','ธุรกิจ กระแสเงิน และความอุดมสมบูรณ์'],['Anchor','สมอ','⚓','ความมั่นคง ความอดทน และการยึดมั่น'],['Cross','ไม้กางเขน','✝️','ภาระ บทเรียน และความรับผิดชอบ']
+];
+const lenormand=lenormandData.map((x,i)=>({id:'L'+i,name:x[0],th:x[1],sym:x[2],meaning:x[3]}));
+const positions={1:['พลังงานปัจจุบัน'],3:['อดีต','ปัจจุบัน','แนวโน้ม'],5:['สถานการณ์','สิ่งสนับสนุน','อุปสรรค','คำแนะนำ','แนวโน้ม'],10:['ตัวตน/สถานการณ์','สิ่งท้าทาย','รากฐาน','อดีต','เป้าหมาย','อนาคตใกล้','ทัศนคติ','สิ่งแวดล้อม','ความหวัง/ความกลัว','ผลลัพธ์เชิงแนวโน้ม']};
+let lastResult=null;
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='stats')renderStats();if(id==='history')renderHistory();window.scrollTo(0,0)}
+function startReading(deck){document.getElementById('deck').value=deck;document.getElementById('spreadType').value=deck==='lenormand'?'3':'3';go('reading')}
+function getHistory(){try{return JSON.parse(localStorage.getItem('tgo_history')||'[]')}catch(e){return []}}
+function saveHistory(h){localStorage.setItem('tgo_history',JSON.stringify(h))}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function drawCards(){
+ const deck=document.getElementById('deck').value,topic=document.getElementById('topic').value,question=document.getElementById('question').value.trim();
+ let n=Number(document.getElementById('spreadType').value);if(deck==='lenormand'&&n===10)n=5;
+ const source=deck==='tarot'?tarot:lenormand,chosen=shuffle(source).slice(0,n);
+ const cards=chosen.map((c,i)=>({...c,reversed:deck==='tarot'&&Math.random()<.28,position:(positions[n]||positions[3])[i]}));
+ const item={id:Date.now(),date:new Date().toISOString(),deck,topic,question,cards};
+ lastResult=item;let html=`<div class="panel result"><h3>✧ ผลการเปิดไพ่ · ${deck==='tarot'?'Tarot 78':'Lenormand 36'}</h3><span class="tag">${topic}</span><span class="tag">${n} ใบ</span>${question?`<p><b>คำถาม:</b> ${esc(question)}</p>`:''}<div class="spread">`;
+ cards.forEach((c,i)=>{html+=`<div class="card"><div class="num">${i+1} · ${esc(c.position)}</div><div class="symbol">${c.sym}</div><div class="name">${esc(c.th)}${c.reversed?' · กลับหัว':''}</div><div class="meaning">${c.reversed?'พลังงานติดขัด / ทบทวน': 'ตั้งตรง / พลังงานหลัก'}</div></div>`});
+ html+=`</div><h3>คำทำนายภาพรวม</h3><p>${overall(cards,topic,deck)}</p>`;
+ cards.forEach((c,i)=>{html+=`<h3>${i+1}. ${esc(c.position)} — ${esc(c.th)} ${c.reversed?'(กลับหัว)':''}</h3><p>${detail(c,topic,deck)}</p>`});
+ html+=`<h3>คำแนะนำเชิงปฏิบัติ</h3><p>${advice(cards,topic)}</p><p class="muted" style="font-size:11px">บันทึกเมื่อ ${new Date(item.date).toLocaleString('th-TH')}</p><div class="actions"><button class="btn secondary" onclick="go('history')">ดูประวัติ</button><button class="btn ghost" onclick="drawCards()">เปิดไพ่ชุดใหม่</button></div></div>`;
+ document.getElementById('readingResult').innerHTML=html;let h=getHistory();h.unshift(item);saveHistory(h.slice(0,300));}
+function overall(cards,topic,deck){let names=cards.map(c=>c.th).join(' · ');let reversed=cards.filter(c=>c.reversed).length;return `สำหรับเรื่อง${topic} ไพ่ชุดนี้ประกอบด้วย ${names} ภาพรวมสะท้อนว่าคุณกำลังอยู่ในช่วงที่ควรพิจารณาทั้งโอกาสและข้อจำกัดอย่างสมดุล ${reversed?`มีไพ่กลับหัว ${reversed} ใบ จึงเน้นการทบทวนสิ่งที่ยังติดขัดและปรับวิธีเข้าหาสถานการณ์`: 'พลังงานของไพ่ตั้งตรงทั้งหมด ชวนให้มองสิ่งต่าง ๆ อย่างตรงไปตรงมาและใช้โอกาสที่มีอย่างมีสติ'} ${deck==='lenormand'?'การอ่าน Lenormand ให้ความสำคัญกับการเชื่อมความหมายของไพ่ที่อยู่ติดกัน จึงควรมองภาพรวมเป็นเรื่องเดียวกัน':'การอ่านทาโรต์พิจารณาทั้งตำแหน่งไพ่ องค์ประกอบ และพัฒนาการของสถานการณ์'} นี่เป็นแนวโน้มเพื่อการใคร่ครวญ ไม่ใช่คำตัดสินที่ตายตัว`;}
+function detail(c,topic,deck){let base=c.meaning+(c.reversed?' เมื่อกลับหัวอาจบ่งถึงการชะงัก การเก็บเรื่องไว้ภายใน หรือการต้องปรับมุมมอง':' ไพ่ใบนี้ชวนให้ใช้พลังดังกล่าวอย่างสร้างสรรค์');let contextual={ความรัก:'ในด้านความรัก ควรสื่อสารความต้องการอย่างชัดเจน เคารพขอบเขต และดูการกระทำควบคู่กับคำพูด',การงาน:'ในด้านการงาน ให้จัดลำดับความสำคัญ ตรวจสอบรายละเอียด และเลือกจังหวะลงมือที่เหมาะสม',การเงิน:'ในด้านการเงิน ควรวางแผนรายรับรายจ่าย ตรวจสอบข้อมูล และหลีกเลี่ยงการตัดสินใจจากอารมณ์',ครอบครัว:'ในด้านครอบครัว การรับฟังและพูดคุยอย่างไม่ตัดสินจะช่วยลดความเข้าใจคลาดเคลื่อน', 'ภาพรวมชีวิต':'ในภาพรวมชีวิต ให้สังเกตสิ่งที่ควบคุมได้และค่อย ๆ ลงมือในส่วนที่สำคัญ','การเติบโตภายใน':'ในด้านการเติบโตภายใน ให้เวลากับการทบทวนความเชื่อและความต้องการที่แท้จริง'}[topic];return `${base} ${contextual} ${deck==='lenormand'?'เมื่อพิจารณาร่วมกับไพ่ข้างเคียง ความหมายนี้จะชัดขึ้นจากลำดับเหตุการณ์และบริบทของคำถาม':''}`;}
+function advice(cards,topic){return `จดบันทึกสิ่งที่เกิดขึ้นจริงในช่วงต่อจากนี้ แล้วกลับมาทบทวนว่าอะไรสอดคล้องกับคำแนะนำของไพ่ สำหรับเรื่อง${topic} ให้เลือกการกระทำเล็ก ๆ ที่ทำได้ภายใน 24–48 ชั่วโมง เช่น ตรวจสอบข้อมูล เปิดบทสนทนา หรือจัดแผนสำรอง อย่าใช้ไพ่แทนการตัดสินใจสำคัญหรือคำแนะนำจากผู้เชี่ยวชาญ`;}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function renderHistory(){let h=getHistory(),el=document.getElementById('historyList');if(!h.length){el.innerHTML='<div class="empty">ยังไม่มีประวัติการเปิดไพ่</div>';return}el.innerHTML=h.map(x=>`<div class="history-item"><b class="gold">${x.deck==='tarot'?'ไพ่ทาโรต์':'Lenormand'} · ${esc(x.topic)}</b><br><small>${new Date(x.date).toLocaleString('th-TH')} · ${x.cards.length} ใบ</small><p style="margin:6px 0;color:#ddd">${x.cards.map(c=>c.sym+' '+esc(c.th)+(c.reversed?' ↺':'')).join('　')}</p><button class="btn ghost" onclick="showSaved(${x.id})">อ่านคำทำนาย</button></div>`).join('')}
+function showSaved(id){let x=getHistory().find(a=>a.id===id);if(!x)return;go('reading');let html=`<div class="panel result"><h3>คำทำนายย้อนหลัง · ${esc(x.topic)}</h3><div class="spread">${x.cards.map((c,i)=>`<div class="card"><div class="num">${i+1} · ${esc(c.position)}</div><div class="symbol">${c.sym}</div><div class="name">${esc(c.th)}${c.reversed?' · กลับหัว':''}</div></div>`).join('')}</div><h3>คำทำนายภาพรวม</h3><p>${overall(x.cards,x.topic,x.deck)}</p>${x.cards.map((c,i)=>`<h3>${i+1}. ${esc(c.position)} — ${esc(c.th)}</h3><p>${detail(c,x.topic,x.deck)}</p>`).join('')}<h3>คำแนะนำ</h3><p>${advice(x.cards,x.topic)}</p></div>`;document.getElementById('readingResult').innerHTML=html}
+function renderStats(){let h=getHistory(),all=h.flatMap(x=>x.cards),counts={};all.forEach(c=>counts[c.name]=(counts[c.name]||0)+1);let top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);document.getElementById('statsGrid').innerHTML=`<div class="stat"><small>จำนวนครั้งที่เปิด</small><strong>${h.length}</strong></div><div class="stat"><small>จำนวนไพ่ที่เปิด</small><strong>${all.length}</strong></div><div class="stat"><small>ไพ่ทาโรต์</small><strong>${h.filter(x=>x.deck==='tarot').length}</strong></div><div class="stat"><small>ไพ่ Lenormand</small><strong>${h.filter(x=>x.deck==='lenormand').length}</strong></div>`;document.getElementById('topCards').innerHTML=top.length?top.map(([n,c])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff18"><span>${esc(n)}</span><b class="gold">${c} ครั้ง</b></div>`).join(''):'ยังไม่มีข้อมูล';document.getElementById('deckStats').textContent=`ทาโรต์ ${h.filter(x=>x.deck==='tarot').length} ครั้ง · Lenormand ${h.filter(x=>x.deck==='lenormand').length} ครั้ง`;}
+function clearHistory(){if(confirm('ต้องการลบประวัติการทำนายทั้งหมดจากอุปกรณ์นี้หรือไม่?')){saveHistory([]);renderHistory();renderStats()}}
+function exportHistory(){let blob=new Blob([JSON.stringify(getHistory(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tarot-gypsy-history.json';a.click();URL.revokeObjectURL(url)}
+if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
